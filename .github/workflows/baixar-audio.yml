@@ -1,0 +1,21 @@
+name: baixar-audio
+on:
+  push:
+    branches: [midia-pulpito]
+    paths: ['.github/workflows/baixar-audio.yml']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p audio
+          curl -fsSL -o audio/narracao-leonardo.mp3 "https://elevenlabsusercontent.com/database/workspace/3236fc2fe9e84e51826e9293040b6add/content_generation/nwlKs6azpUdEm8FbcAVF/v5MUMk2IkUTyLgsFH25U/content.mp3?Expires=1796007600&KeyName=assets-cdn-key-1&Signature=-EwRs2JvnywD7hKvDm_GCdZwoq0="
+          ls -l audio
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add audio
+          git commit -m "Narração do vídeo Estúdio Púlpito"
+          git push
